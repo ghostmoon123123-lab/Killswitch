@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Killswitch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#0f1115">
+  <title>Killswitch</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <span class="brand">Killswitch</span>
+    <span class="bar-right">
+      <span id="session-left" class="muted small"></span>
+      <button id="logout" class="link" type="button" hidden>Log out</button>
+    </span>
+  </header>
+
+  <main>
+    <noscript><p class="banner danger">This page needs JavaScript (it signs commands on your phone).</p></noscript>
+
+    <!-- Login -->
+    <section id="view-login" hidden>
+      <form id="login-form" class="card" autocomplete="on">
+        <h1>Sign in</h1>
+        <label>Owner password
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <label>Authenticator code
+          <input id="login-code" name="code" type="text" inputmode="numeric" pattern="[0-9 ]*" autocomplete="one-time-code" maxlength="7" required>
+        </label>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button id="login-submit" class="btn primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- Main -->
+    <section id="view-main" hidden>
+      <div id="security-banner" class="banner danger" hidden></div>
+      <div id="devices"></div>
+      <div id="no-devices" class="card" hidden>
+        <h2>No laptops enrolled yet</h2>
+        <p class="muted">Create an enrollment code below, then run the agent's <code>enroll</code> command on the laptop.</p>
+      </div>
+
+      <details id="enroll" class="card">
+        <summary>Add a laptop</summary>
+        <p class="muted small">Creates a one-time code, valid for 15 minutes, for <code>killswitch_agent.py enroll</code>.</p>
+        <button id="enroll-btn" class="btn" type="button">Create enrollment code</button>
+        <div id="enroll-out" hidden>
+          <p>Code: <strong id="enroll-code" class="mono selectable"></strong> <span id="enroll-exp" class="muted small"></span></p>
+          <p class="small">On the laptop (as root / Administrator):</p>
+          <pre id="enroll-cmd" class="mono selectable"></pre>
+        </div>
+      </details>
+
+      <section class="card">
+        <h2>Recent activity</h2>
+        <ol id="history" class="history"></ol>
+        <p id="history-empty" class="muted small">Nothing yet.</p>
+      </section>
+    </section>
+  </main>
+
+  <!-- Bottom sheet used for ping and wipe flows -->
+  <div id="sheet-backdrop" class="backdrop" hidden>
+    <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h2 id="sheet-title"></h2>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+</body>
+</html>

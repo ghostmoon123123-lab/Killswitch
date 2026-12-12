@@ -1,0 +1,18 @@
+{
+  "name": "killswitch-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Killswitch server: Cloudflare Worker + D1 that relays signed commands to your laptop agent",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "secrets": "node tools/make-secrets.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply killswitch --local",
+    "db:migrate:remote": "wrangler d1 migrations apply killswitch --remote",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

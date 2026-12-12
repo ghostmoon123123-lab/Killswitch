@@ -1,0 +1,27 @@
+name = "killswitch"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# The phone page (public/) is served through the Worker so every response gets
+# the same strict security headers.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "killswitch"
+# Paste the id printed by `npx wrangler d1 create killswitch`:
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# How long an armed wipe waits for you to confirm it before it expires.
+ARM_WINDOW_SECONDS = "300"
+# After you confirm a wipe, it is held this long before the laptop can fetch it,
+# so you can still cancel. 0 disables the grace period.
+WIPE_GRACE_SECONDS = "30"
+# Phone session length.
+SESSION_MINUTES = "15"

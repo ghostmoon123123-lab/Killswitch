@@ -1,0 +1,21 @@
+[Unit]
+Description=Killswitch agent (manual remote disk-encryption-key erase)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/local/lib/killswitch/killswitch_agent.py --config /etc/killswitch/agent.json run
+Restart=always
+RestartSec=15
+StateDirectory=killswitch
+StateDirectoryMode=0700
+# Light hardening that still allows what a wipe needs: writing LUKS headers on
+# block devices and powering off.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
